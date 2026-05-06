@@ -1,0 +1,207 @@
+
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:#f6f7fb;color:#101828}
+a{color:#2f5aff;text-decoration:none}
+img{max-width:100%;display:block}
+.topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.brand{display:flex;gap:10px;align-items:center}
+.brand-name{font-weight:800;font-size:20px}
+.nav{display:flex;gap:14px}
+.nav-link{padding:8px 10px;border-radius:10px}
+.nav-link:hover{background:#eef2ff}
+.social{display:flex;gap:10px}
+.icon{width:34px;height:34px;border:1px solid #e5e7eb;border-radius:50%;display:grid;place-items:center;background:#fff}
+.icon svg{width:18px;height:18px;fill:#27314a}
+.wrap{max-width:1200px;margin:22px auto;padding:0 14px}
+.hidden{display:none}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:24px;margin:0}
+.search-box{display:flex;gap:8px}
+.search-box input{padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;min-width:230px;background:#fff}
+.search-box button{padding:10px 14px;border:0;background:#2f5aff;color:#fff;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .meta{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.badge{padding:6px 10px;border:1px solid #e5e7eb;border-radius:100px;background:#f9fafb;font-size:12px}
+.price{font-size:20px;font-weight:800}
+.btn{margin:12px 14px;padding:10px 14px;border:0;background:#2f5aff;color:#fff;border-radius:12px;width:max-content}
+.pager{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.page-btn{padding:8px 12px;border:1px solid #d1d5db;border-radius:10px;background:#fff}
+.page-btn.active{background:#2f5aff;color:#fff;border-color:#2f5aff}
+.footer{margin-top:30px;padding:20px 16px;border-top:1px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:space-between}
+.contact-form{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:10px}
+.contact-form .row{display:flex;gap:10px;margin-bottom:10px}
+.contact-form input,.contact-form textarea{flex:1;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px}
+.contact-form button{padding:10px 14px;border:0;background:#2f5aff;color:#fff;border-radius:12px}
+.ok{color:#059669;margin-top:10px}
+.chatbot{position:fixed;right:16px;bottom:16px;width:320px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(16,24,40,.1);overflow:hidden;z-index:40}
+.bot-header{display:flex;align-items:center;justify-content:space-between;background:#eef2ff;padding:10px 12px}
+.bot-body{display:flex;flex-direction:column;height:380px}
+.feed{flex:1;padding:10px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.bubble{padding:10px 12px;border-radius:12px;max-width:85%}
+.me{background:#2f5aff;color:#fff;align-self:flex-end}
+.bot{background:#f3f4f6;color:#111827;align-self:flex-start}
+.bot-input{display:flex;gap:8px;padding:10px;border-top:1px solid #e5e7eb}
+.bot-input input{flex:1;padding:10px;border:1px solid #e5e7eb;border-radius:12px}
+.bot-input button{padding:10px 14px;border:0;background:#2f5aff;color:#fff;border-radius:12px}
+@media(max-width:480px){.chatbot{width:94vw}}
+.card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.card:hover { transform: translateY(-4px); box-shadow:0 6px 16px rgba(0,0,0,0.1); }
+.filter-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+.filter-box input,
+.filter-box select {
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+.filter-box button {
+  padding: 8px 12px;
+  border: none;
+  background: #2f5aff;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.filter-box button:hover {
+  background: #1e3aff;
+}
+.filter-box select#brandFilter {
+  min-width: 140px;
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  background: radial-gradient(circle at top, #0b0f29 0%, #050517 100%);
+  color: #e6e6ff;
+}
+
+/* === NEON MODE === */
+
+/* main brand color */
+:root {
+  --neon-blue: #00ffff;
+  --neon-purple: #8f00ff;
+  --neon-pink: #ff00cc;
+}
+
+/* glowing text for logo and headers */
+.brand-name, h1, h2 {
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+}
+
+/* top bar */
+.topbar {
+  background: rgba(10, 10, 25, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* buttons */
+button, .btn {
+  background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 15px var(--neon-blue);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--neon-pink);
+}
+
+/* input fields */
+input, select, textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #e6e6ff;
+  border-radius: 10px;
+}
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+/* cards */
+.card {
+  background: rgba(20, 20, 50, 0.9);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px var(--neon-blue), 0 0 40px var(--neon-purple);
+}
+
+/* pager and filter buttons */
+.page-btn.active {
+  background: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* footer */
+.footer {
+  background: rgba(10,10,30,0.9);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #aaaaff;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+  50% { box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-purple); }
+}
+
+button, .btn {
+  animation: pulse 3s infinite alternate;
+}
+/* make text inside input fields black for better visibility */
+input,
+select,
+textarea {
+  color: #000 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #333 !important;
+}
+
+select {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #000 !important;
+}
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: #00ffff;
+  border: 1px solid rgba(0,255,255,0.2);
+  transition: 0.2s;
+}
+
+.auth-btn:hover {
+  background: rgba(0,255,255,0.2);
+  box-shadow: 0 0 10px #00ffff;
+}
+
+.auth-btn.highlight {
+  background: linear-gradient(90deg,#ff00cc,#00ffff);
+  color: #fff;
+}
+

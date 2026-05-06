@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — EasyCar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #0b0f29 0%, #050517 100%);
+  color: #e6e6ff;
+  margin: 0;
+}
+
+.contact-page {
+  max-width: 700px;
+  margin: 80px auto;
+  background: rgba(20,20,50,0.9);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 0 25px rgba(0,255,255,0.3);
+}
+
+.contact-page h1 {
+  color: #00ffff;
+  text-align: center;
+  text-shadow: 0 0 15px #00ffff;
+  margin-bottom: 25px;
+}
+
+.contact-info {
+  margin-bottom: 25px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.contact-info span {
+  color: #8f00ff;
+  font-weight: 600;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input, textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #e6e6ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+button {
+  background: linear-gradient(90deg, #ff00cc, #00ffff);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ffff;
+  transition: 0.2s;
+}
+
+button:hover {
+  box-shadow: 0 0 25px #ff00cc;
+  transform: translateY(-2px);
+}
+
+.success {
+  display: none;
+  color: #00ffcc;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+a.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+</style>
+</head>
+
+<body>
+  <div class="contact-page">
+    <h1>Contact Us</h1>
+
+    <div class="contact-info">
+      <p><span>Phone:</span> +995 555 906 079</p>
+      <p><span>Email:</span> eleneavalishvili333@gmail.com</p>
+      <p><span>Address:</span> Kazbegi 42, Tbilisi</p>
+    </div>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Write your message here..." required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="sentMsg" class="success">✅ Your message has been sent! (demo)</p>
+    </form>
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+  </div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('sentMsg').style.display = 'block';
+  e.target.reset();
+});
+</script>
+</body>
+</html>

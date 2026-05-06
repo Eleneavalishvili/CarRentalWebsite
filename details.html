@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Details</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  background: radial-gradient(circle at top, #0b0f29 0%, #050517 100%);
+  color: #e6e6ff;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+}
+
+.details-page {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: rgba(20, 20, 50, 0.95);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+  color: #e6e6ff;
+}
+
+.details-gallery img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.details-info {
+  padding: 0 10px 20px;
+  color: #e6e6ff;
+}
+
+.details-info h1 {
+  font-size: 28px;
+  color: #00ffff;
+  text-shadow: 0 0 12px #00ffff;
+  margin-bottom: 10px;
+}
+
+.details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.details-tag {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #e6e6ff;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+p strong {
+  color: #8f00ff;
+}
+
+p {
+  color: #ccc;
+  font-size: 15px;
+}
+
+</style>
+</head>
+<body>
+<div class="details-page" id="detailsContainer">
+  Loading...
+</div>
+<script src="cars-data.js"></script>
+<script src="details.js"></script>
+</body>
+</html>

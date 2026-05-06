@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Log In — EasyCar (Demo)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* small overrides so login stays neon-styled and readable */
+.login-box { max-width:500px;margin:100px auto;padding:30px 40px;background:rgba(20,20,50,0.95);border-radius:16px;border:1px solid rgba(0,255,255,0.12);box-shadow:0 0 25px rgba(0,255,255,0.12);text-align:center;color:#e6e6ff }
+.login-box h1{ color:#00ffff; text-shadow:0 0 12px #00ffff; margin-bottom:18px }
+input{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.95); color:#000; margin-bottom:12px; }
+button{ background: linear-gradient(90deg,#ff00cc,#00ffff); color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer }
+.msg { margin-top:12px; display:none; font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Log In (Demo)</h1>
+    <form id="loginForm">
+      <input type="text" id="loginUser" placeholder="Email" required value="eleneavalishvili333@gmail.com">
+      <input type="password" id="loginPass" placeholder="Password" required value="Elene123!">
+      <button type="submit">Log In</button>
+      <div id="loginMsg" class="msg"></div>
+    </form>
+    <p style="margin-top:14px;color:#bfefff">Demo account: <strong>eleneavalishvili333@gmail.com</strong> / <strong>Elene123!</strong></p>
+    <p style="margin-top:8px;"><a href="signup.html" style="color:#00ffff">Sign up page</a> • <a href="index.html" style="color:#00ffff">Back to Home</a></p>
+  </div>
+
+<script src="auth-demo.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const msgEl = document.getElementById('loginMsg');
+
+  // hard-coded check against DEMO_ACCOUNT in auth-demo.js
+  const DEMO_EMAIL = "eleneavalishvili333@gmail.com";
+  const DEMO_PASS = "Elene123!";
+  const DEMO_NAME = "Elene";
+
+  if (user.toLowerCase() === DEMO_EMAIL && pass === DEMO_PASS) {
+    // set demo session (via function in auth-demo.js)
+    setDemoSession({ email: DEMO_EMAIL, name: DEMO_NAME });
+    msgEl.style.display = 'block';
+    msgEl.style.color = '#00ffcc';
+    msgEl.textContent = '✅ Logged in — redirecting to home...';
+    // let navbar update and redirect
+    setTimeout(()=> { window.location.href = 'index.html'; }, 900);
+  } else {
+    msgEl.style.display = 'block';
+    msgEl.style.color = '#ff9aa2';
+    msgEl.textContent = 'Invalid credentials (use the demo email/password)';
+    setTimeout(()=> { msgEl.style.display='none'; }, 2500);
+  }
+});
+</script>
+</body>
+</html>
